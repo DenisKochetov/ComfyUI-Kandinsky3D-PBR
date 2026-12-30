@@ -1,0 +1,12 @@
+[project]
+name = "comfyui-kandinsky3d-pbr"
+version = "0.1.0"
+description = "Kandinsky3D geometry, PBR and original-UV baking for rigged GLB assets"
+requires-python = ">=3.10"
+dependencies = ["trimesh>=4.6,<5", "numpy>=1.26", "Pillow>=10", "opencv-python-headless>=4.9"]
+
+[project.urls]
+Repository = "https://github.com/DenisKochetov/ComfyUI-Kandinsky3D-PBR"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

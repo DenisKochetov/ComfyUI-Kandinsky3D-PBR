@@ -1,0 +1,414 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 7,
+  "nodes": [
+    {
+      "id": 7,
+      "type": "K3DPBRLoadRig",
+      "pos": [
+        25,
+        20
+      ],
+      "size": [
+        330,
+        210
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "mesh",
+          "type": "KANDINSKY3D_MESH",
+          "links": []
+        },
+        {
+          "name": "rig",
+          "type": "K3D_RIG_SOURCE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "parts",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "K3DPBRLoadRig"
+      },
+      "widgets_values": [
+        "Beacon.glb",
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "type": "CameraAngle",
+      "pos": [
+        920,
+        430
+      ],
+      "size": [
+        320,
+        394
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CameraAngle"
+      },
+      "widgets_values": [
+        15,
+        5,
+        4.0,
+        "camera"
+      ],
+      "title": "Preview camera"
+    },
+    {
+      "id": 8,
+      "type": "K3DPBRLoadAtlas",
+      "pos": [
+        400,
+        250
+      ],
+      "size": [
+        355,
+        95
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "material",
+          "type": "K3D_TEXTURED_GLB",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "K3DPBRLoadAtlas"
+      },
+      "widgets_values": [
+        "Beacon_atlas.glb"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "K3DPBRBakeRig",
+      "pos": [
+        855,
+        90
+      ],
+      "size": [
+        350,
+        265
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "rig_source",
+          "type": "K3D_RIG_SOURCE",
+          "link": 1
+        },
+        {
+          "name": "material",
+          "type": "K3D_TEXTURED_GLB",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "glb",
+          "type": "FILE_3D_GLB",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "path",
+          "type": "STRING",
+          "links": []
+        },
+        {
+          "name": "albedo",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "roughness",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "metallic",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "K3DPBRBakeRig"
+      },
+      "widgets_values": [
+        2048,
+        8,
+        "3d/Beacon_rig",
+        true
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Preview3DAdvanced",
+      "pos": [
+        1280,
+        60
+      ],
+      "size": [
+        590,
+        692
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_FBX,FILE_3D_OBJ,FILE_3D_STL,FILE_3D_USDZ,FILE_3D",
+          "link": 3
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "link": null
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model_3d",
+          "type": "FILE_3D",
+          "links": []
+        },
+        {
+          "name": "model_3d_info",
+          "type": "LOAD3D_MODEL_INFO",
+          "links": []
+        },
+        {
+          "name": "camera_info",
+          "type": "LOAD3D_CAMERA",
+          "links": []
+        },
+        {
+          "name": "width",
+          "type": "INT",
+          "links": []
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Preview3DAdvanced"
+      },
+      "widgets_values": [
+        {},
+        1024,
+        1024
+      ]
+    },
+    {
+      "id": 11,
+      "type": "PreviewImage",
+      "pos": [
+        400,
+        650
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Albedo"
+    },
+    {
+      "id": 12,
+      "type": "PreviewImage",
+      "pos": [
+        765,
+        650
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Roughness \u00b7 G"
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [
+        1130,
+        650
+      ],
+      "size": [
+        340,
+        360
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewImage"
+      },
+      "widgets_values": [],
+      "title": "Metallic \u00b7 B"
+    }
+  ],
+  "links": [
+    [
+      1,
+      7,
+      1,
+      9,
+      0,
+      "K3D_RIG_SOURCE"
+    ],
+    [
+      2,
+      8,
+      0,
+      9,
+      1,
+      "K3D_TEXTURED_GLB"
+    ],
+    [
+      3,
+      9,
+      0,
+      5,
+      0,
+      "FILE_3D_GLB"
+    ],
+    [
+      4,
+      6,
+      0,
+      5,
+      2,
+      "LOAD3D_CAMERA"
+    ],
+    [
+      5,
+      9,
+      2,
+      11,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      9,
+      3,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      7,
+      9,
+      4,
+      13,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
