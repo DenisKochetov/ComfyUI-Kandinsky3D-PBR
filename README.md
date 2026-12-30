@@ -2,11 +2,17 @@
 
 Generate geometry and PBR materials with [Kandinsky3D](https://github.com/ai-forever/Kandinsky3D), or texture an existing animated GLB **without rebuilding its rig or replacing its UVs**. Eight ComfyUI V3 nodes. No other custom node pack is required.
 
-![Three poses of the included Beacon rig after baking back onto its original UVs](examples/preview.png)
+<p align="center">
+  <img src="examples/munchkin-walk.webp" width="512" alt="Munchkin walks through four coat changes with a view of the same rig in motion">
+</p>
 
-The example shows a two-bone rig with a deliberately mirrored source atlas. The colors come from a procedural test pattern so the bake can be checked without a GPU or model download. [Инструкция на русском](README.ru.md)
+**One rig, four coats.** Kandinsky3D-Tex generated a set of PBR maps for each reference image. Baking them onto Munchkin’s original UVs kept the same 161-bone rig, skin weights and walk cycle.
+
+[Full-resolution video (MP4)](examples/munchkin-walk.mp4) · [Rig PBR workflow](example_workflows/K3D_Rig_PBR.json) · [Инструкция на русском](README.ru.md)
 
 ## Try original-UV baking first
+
+The included [Beacon example](examples/preview.png) uses a two-bone rig and a procedural atlas to test the bake without a GPU or model download. The Munchkin character is shown in the video only.
 
 Use a current ComfyUI with the V3 API and 3D preview support. Run these commands from its root with **its Python environment** active. The repository is private and Git must have access.
 
